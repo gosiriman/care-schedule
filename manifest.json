@@ -1,0 +1,8 @@
+{
+  "name": "활보 스케줄 캘린더",
+  "short_name": "활보스케줄",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fdfaf5",
+  "theme_color": "#fdfaf5"
+}
