@@ -13,10 +13,22 @@
   </style>
 </head>
 <body>
-  <iframe src="https://script.google.com/macros/s/AKfycbxS2qPRZuSmW_s1WR6AxvcbiNaBzFTFGxM8zLcRV33WTPZEUvFOU7S16c3-7JRQCXB6/exec" allow="clipboard-write"></iframe>
-<script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js');
+  <iframe id="appFrame" allow="clipboard-write"></iframe>
+  <script>
+    const BASE_EXEC_URL = "https://script.google.com/macros/s/AKfycbxS2qPRZuSmW_s1WR6AxvcbiNaBzFTFGxM8zLcRV33WTPZEUvFOU7S16c3-7JRQCXB6/exec";
+    const params = new URLSearchParams(location.search);
+    const rawRole = (params.get("role") || "").toLowerCase();
+    const role = (rawRole === "parent" || rawRole === "teacher") ? rawRole : "";
+
+    const targetUrl = new URL(BASE_EXEC_URL);
+    if (role) {
+      targetUrl.searchParams.set("role", role);
+      document.title = role === "parent" ? "활보 스케줄 (부모)" : "활보 스케줄 (선생님)";
+    }
+    document.getElementById("appFrame").src = targetUrl.toString();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
     }
   </script>
 </body>
