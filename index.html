@@ -13,5 +13,10 @@
 </head>
 <body>
   <iframe src="https://script.google.com/macros/s/AKfycbxS2qPRZuSmW_s1WR6AxvcbiNaBzFTFGxM8zLcRV33WTPZEUvFOU7S16c3-7JRQCXB6/exec" allow="clipboard-write"></iframe>
+<script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
 </body>
 </html>
